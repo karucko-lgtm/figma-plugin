@@ -1,0 +1,39 @@
+# Local credentials and generated bundles containing the per-installation key
+/local.key
+/plugin/ui.html
+/plugin/code.js
+/preview-build/
+/standalone.html
+.env
+.env.*
+*.key
+*.pem
+
+# Local datasets, selections, history, locks and backups
+/datasets.json
+/state/
+/dataset-state/
+/demo-state/
+/example/
+/images/
+/masks/
+/masks_class/
+/instances/
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.lnk
+
+# Installed dependencies and machine-specific files
+/node_modules/
+/vendor/
+/.venv/
+/window_vendor/
+/window-profile/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+/.vscode/
+/.idea/

@@ -1,0 +1,15 @@
+{
+  "name": "maskrefine",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test_window.cjs && python -B verify.py && python -B verify_native.py && python -B verify_projects.py",
+    "test:ui": "python -B test_navigation.py && python -B test_panel.py"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

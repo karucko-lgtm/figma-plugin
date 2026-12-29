@@ -1,0 +1,6 @@
+fastapi>=0.115,<1
+uvicorn>=0.32,<1
+numpy>=2,<3
+opencv-python-headless>=4.10,<6
+Pillow>=11,<14
+pywin32>=306; sys_platform == "win32"

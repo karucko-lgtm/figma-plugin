@@ -1,0 +1,13 @@
+{
+  "name": "CrackRefine · 裂缝精修",
+  "id": "1583279145072486917",
+  "api": "1.0.0",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "main": "code.js",
+  "ui": "ui.html",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["http://localhost:17653"]
+  }
+}

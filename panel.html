@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><style>/*STYLE*/</style></head>
+<body>
+<main>
+<header>
+  <div class="row">
+    <label class="field project grow"><i data-icon="Database"></i>
+      <select id="recent" aria-label="切换数据集"><option value="">选择数据集</option></select><i data-icon="ChevronDown"></i>
+    </label>
+    <button class="icon" id="pick" title="打开数据集" aria-label="打开数据集"><i data-icon="FolderOpen"></i></button>
+    <button class="icon" id="more" title="更多选项" aria-label="更多选项" aria-expanded="false" aria-controls="menu"><i data-icon="Ellipsis"></i></button>
+  </div>
+  <div id="stats" class="row">
+    <span id="progressText">正在连接…</span>
+    <div id="progress" class="grow"><div id="meter"></div></div>
+    <span id="ratio"></span>
+  </div>
+</header>
+<div id="menu" hidden>
+  <div id="info">
+    <div class="row"><span id="account">连接中</span><button id="connect">重连</button></div>
+    <div id="kind"></div><div id="path" dir="ltr"></div>
+  </div>
+  <button id="selfTest"><i data-icon="Activity"></i>画布自检</button>
+  <button id="guide"><i data-icon="CircleHelp"></i>使用说明</button>
+  <button id="remove"><i data-icon="Trash2"></i>移除已保存画框</button>
+</div>
+<div id="help" hidden>
+  <div class="row"><h2 class="grow">使用说明</h2><button id="closeHelp" class="icon" aria-label="关闭说明"><i data-icon="X"></i></button></div>
+  <p>点击文件夹打开数据集，使用下拉列表切换最近的目录。选择图片并确认导入。</p>
+  <p>单击实例即可定位，双击画布上的路径可编辑节点。按 P 画线，选中图形后在面板中归类。每个类别的顶层图形或布尔结果为一个实例。</p>
+  <p>眼睛图标只切换标注显示。删除实例请删除对应图层。保留锁定原图及类别画框。</p>
+  <p>点击面板「图像」右侧的箭头翻页。「通过」和「跳过」会记录状态并前进。修改后请预检并确认同步，Ctrl+S 只保存 Figma 文件。</p>
+</div>
+<div id="scroll">
+<section id="queue">
+  <div class="row heading">
+    <h2>图像</h2><span id="total" class="grow"></span>
+    <button id="filters" class="icon" aria-label="搜索与筛选" title="搜索与筛选" aria-expanded="false" aria-controls="tools"><i data-icon="ListFilter"></i></button>
+    <span class="separator"></span>
+    <button class="icon" id="prev" title="上一张" aria-label="上一张"><i data-icon="ChevronLeft"></i></button>
+    <button class="icon" id="next" title="下一张" aria-label="下一张"><i data-icon="ChevronRight"></i></button>
+  </div>
+  <div id="tools" hidden>
+    <label class="field"><i data-icon="Search"></i><input id="search" type="search" placeholder="搜索图像编号或文件名" aria-label="搜索图像"></label>
+    <div class="row">
+      <label class="field grow"><select id="filter" aria-label="标注状态"><option>全部</option><option>SAM 复核</option><option>待审</option><option>已修改</option><option>通过</option><option>跳过</option></select><i data-icon="ChevronDown"></i></label>
+      <label class="field grow"><select id="split" aria-label="数据划分"><option value="">所有划分</option><option value="train">训练集</option><option value="val">验证集</option><option value="test">测试集</option></select><i data-icon="ChevronDown"></i></label>
+      <button class="icon" id="unfilter" aria-label="清除筛选" title="清除筛选"><i data-icon="RotateCcw"></i></button>
+    </div>
+  </div>
+  <label class="field"><i data-icon="Image"></i><select id="files" aria-label="图像队列"></select><i data-icon="ChevronDown"></i></label>
+  <div id="current" class="row" hidden>
+    <span id="legend" class="grow"></span>
+    <button id="fit" title="缩放至整张图像"><i data-icon="Maximize"></i>整图</button>
+  </div>
+  <button id="load" class="primary" hidden>导入到画布</button>
+</section>
+<div id="emptyView" hidden>
+  <i data-icon="ScanLine"></i>
+  <h2 id="emptyTitle">尚未载入图像</h2>
+  <p id="emptyHint">导入后，可在 Figma 画布上直接编辑矢量标注。</p>
+</div>
+<section id="layers" hidden>
+  <div class="row heading"><h2>标注实例</h2><span id="count" class="grow"></span>
+    <button class="icon" id="refresh" title="刷新实例" aria-label="刷新实例"><i data-icon="RefreshCw"></i></button>
+  </div>
+  <div id="instances" role="listbox" aria-label="标注实例，选择后在画布上定位" tabindex="0"></div>
+  <div class="row" id="visibility">
+    <button class="icon" id="toggle" title="隐藏标注" aria-label="隐藏标注"><i data-icon="Eye"></i><i data-icon="EyeOff"></i></button>
+    <label for="opacity">不透明度</label>
+    <input class="grow" id="opacity" aria-label="标注不透明度" type="range" min="5" max="100" value="55">
+    <output id="percent" for="opacity">55%</output>
+  </div>
+</section>
+<section id="assign" hidden>
+  <h2>选中图形归类</h2>
+  <div class="row" id="samClasses">
+    <button class="grow secondary" id="long" title="归入纵向裂缝"><span class="dot"></span>纵向裂缝</button>
+    <button class="grow secondary" id="cross" title="归入横向裂缝"><span class="dot"></span>横向裂缝</button>
+  </div>
+  <div class="row" id="otherClasses" hidden>
+    <label class="field grow"><select id="classId" aria-label="掩码类别"></select><i data-icon="ChevronDown"></i></label>
+    <button class="secondary" id="assignClass">归入该类</button>
+  </div>
+</section>
+</div>
+<footer>
+  <div id="note" role="status" aria-live="polite"></div>
+  <div id="approval" hidden>
+    <label id="emptyLabel" hidden><input type="checkbox" id="empty">确认清空这张图的全部实例</label>
+    <div class="row"><button id="abort">取消</button><button id="commit" class="secondary grow">确认同步</button><button id="advance" class="primary grow">同步并下一张</button></div>
+  </div>
+  <div id="regular" class="row" hidden>
+    <button id="skip" title="标记跳过并前往下一张"><i data-icon="SkipForward"></i>跳过</button>
+    <button id="pass" class="secondary grow" title="标记通过并前往下一张"><i data-icon="Check"></i>通过并下一张</button>
+    <button id="preview" class="primary grow">预检保存</button>
+  </div>
+</footer>
+<div id="grip" title="拖动调整大小"></div>
+</main>
+<template id="item"><div class="layer" role="option"><i data-icon="VectorSquare"></i><span class="label grow"></span><span class="issue"></span><i data-icon="LocateFixed"></i></div></template>
+<script>/*BUNDLE*/</script></body></html>
